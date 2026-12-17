@@ -1,0 +1,868 @@
+
+Test Case 1  		<error>
+   filename exist or not :  not exist
+
+
+Test Case 2  		<error>
+   The last line of a non-empty input file :  not newline terminated
+
+
+Test Case 3  		<error>
+   option specified or not :  no
+
+
+Test Case 4  		<error>  (follows [if])
+   -o specified or not :  yes
+
+
+Test Case 5  		<error>  (follows [if])
+   old parameter empty or not :  yes
+
+
+Test Case 6  		<error>  (follows [if])
+   -i specified or not :  yes
+
+
+Test Case 7  		<error>  (follows [if])
+   prefix parameter empty or not :  yes
+
+
+Test Case 8  		<error>  (follows [if])
+   n value :  not integer
+
+
+Test Case 9  		<error>  (follows [if])
+   n value :  n less than 1
+
+
+Test Case 10 		<error>  (follows [if])
+   n value :  n greater than 10
+
+
+Test Case 11 		<error>  (follows [if])
+   n value :  not integer
+
+
+Test Case 12 		<error>  (follows [if])
+   n value :  n greater than 25
+
+
+Test Case 13 		<error>  (follows [if])
+   n value :  n less than -25
+
+
+Test Case 14 		(Key = 1.1.1.1.2.1.2.0.1.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 15 		(Key = 1.1.1.1.2.1.2.0.1.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 16 		(Key = 1.1.1.1.2.1.2.0.1.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 17 		(Key = 1.1.1.1.2.1.2.0.1.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 18 		(Key = 1.1.1.1.2.1.2.0.2.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 19 		(Key = 1.1.1.1.2.1.2.0.2.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 20 		(Key = 1.1.1.1.2.1.2.0.2.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 21 		(Key = 1.1.1.1.2.1.2.0.2.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 22 		(Key = 1.1.1.1.2.2.0.0.1.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 23 		(Key = 1.1.1.1.2.2.0.0.1.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 24 		(Key = 1.1.1.1.2.2.0.0.1.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 25 		(Key = 1.1.1.1.2.2.0.0.1.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 26 		(Key = 1.1.1.1.2.2.0.0.2.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 27 		(Key = 1.1.1.1.2.2.0.0.2.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 28 		(Key = 1.1.1.1.2.2.0.0.2.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 29 		(Key = 1.1.1.1.2.2.0.0.2.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  yes
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 30 		(Key = 1.1.1.2.1.1.2.0.1.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 31 		(Key = 1.1.1.2.1.1.2.0.1.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 32 		(Key = 1.1.1.2.1.1.2.0.1.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 33 		(Key = 1.1.1.2.1.1.2.0.1.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 34 		(Key = 1.1.1.2.1.1.2.0.2.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 35 		(Key = 1.1.1.2.1.1.2.0.2.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 36 		(Key = 1.1.1.2.1.1.2.0.2.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 37 		(Key = 1.1.1.2.1.1.2.0.2.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 38 		(Key = 1.1.1.2.1.2.0.0.1.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 39 		(Key = 1.1.1.2.1.2.0.0.1.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 40 		(Key = 1.1.1.2.1.2.0.0.1.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 41 		(Key = 1.1.1.2.1.2.0.0.1.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 42 		(Key = 1.1.1.2.1.2.0.0.2.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 43 		(Key = 1.1.1.2.1.2.0.0.2.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 44 		(Key = 1.1.1.2.1.2.0.0.2.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 45 		(Key = 1.1.1.2.1.2.0.0.2.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  yes
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 46 		(Key = 1.1.1.2.2.1.2.0.1.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 47 		(Key = 1.1.1.2.2.1.2.0.1.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 48 		(Key = 1.1.1.2.2.1.2.0.1.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 49 		(Key = 1.1.1.2.2.1.2.0.1.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 50 		(Key = 1.1.1.2.2.1.2.0.2.2.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 51 		(Key = 1.1.1.2.2.1.2.0.2.2.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 52 		(Key = 1.1.1.2.2.1.2.0.2.2.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 53 		(Key = 1.1.1.2.2.1.2.0.2.2.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  yes
+   old parameter empty or not              :  no
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  no
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 54 		(Key = 1.1.1.2.2.2.0.0.1.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 55 		(Key = 1.1.1.2.2.2.0.0.1.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 56 		(Key = 1.1.1.2.2.2.0.0.1.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 57 		(Key = 1.1.1.2.2.2.0.0.1.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  yes
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 58 		(Key = 1.1.1.2.2.2.0.0.2.0.1.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 59 		(Key = 1.1.1.2.2.2.0.0.2.0.1.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  yes
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+
+
+Test Case 60 		(Key = 1.1.1.2.2.2.0.0.2.0.2.0.1.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  yes
+   n value                                 :  <n/a>
+
+
+Test Case 61 		(Key = 1.1.1.2.2.2.0.0.2.0.2.0.2.0.)
+   filename exist or not                   :  exist
+   The last line of a non-empty input file :  newline terminated
+   option specified or not                 :  yes
+   -f specified or not                     :  no
+   -o specified or not                     :  no
+   -r specified or not                     :  no
+   old parameter empty or not              :  <n/a>
+   -i specified or not                     :  <n/a>
+   -p specified or not                     :  no
+   prefix parameter empty or not           :  <n/a>
+   -d specified or not                     :  no
+   n value                                 :  <n/a>
+   -c specified or not                     :  no
+   n value                                 :  <n/a>
+

@@ -1,0 +1,90 @@
+# filename
+   filename exist or not:
+	exist.
+	not exist.				[error]
+
+   filename is the last parameter:
+	yes.				[single]
+	no.				[error]
+
+   The last line of a non-empty input file:
+	newline terminated.
+	not newline terminated.		[error] 
+
+# option
+   option specified or not:
+	yes.
+	no.				[error]
+
+# -f option
+   -f specified or not:
+	yes.				[property option_f]
+	no.				
+   input file writable or not:
+	yes.				[if option_f]
+	no.	      			[if option_f] [error]
+   -o specified or not:
+	yes.				[if option_f] [error]
+	no.				[single]
+
+# -o option
+   -o specified or not:
+	yes.				[property option_o]
+	no.				
+   output file name exist or not:
+	yes.				[if option_o]
+	no.	      			[if option_o] [error]
+   -f specified or not:
+	yes.				[if option_o] [error]
+	no.				[single]
+
+# -r option
+   -r specified or not:
+	yes.				[property option_r]
+	no.				
+   old parameter empty or not:
+	yes.				[if option_r] [error]
+	no.	      			[if option_r]
+   -c specified or not:
+	yes.				[if option_r] [error]
+	no.				[single]
+
+# -i option
+   -i specified or not:
+	yes.				[property option_i]
+	no.				[single]
+   -r specified or not:
+	yes.				[single]
+	no.				[if option_i] [error]
+
+# -p option
+   -p specified or not:
+	yes.				[property option_p]
+	no.				
+   prefix parameter empty or not:
+	yes.				[if option_p] [error]
+	no.	      			
+
+# -d option
+   -d specified or not:
+	yes.				[property option_d]
+	no.				
+   n value:
+	not integer.			[if option_d][error]
+	less than 1.			[if option_d][error]
+	greater than 10.      			[if option_d][error]
+	between 1 and 10.			
+# -c option
+   -c specified or not:
+	yes.				[property option_c]
+	no.				
+   -r specified or not:
+	yes.				[if option_c] [error]
+	no.				[single]
+   n value:
+	not integer.			[if option_c][error]
+	less than 0.      			[if option_c][error]
+	greater than 25.			[if option_c][error]
+	between 0 and 25.			
+			
+   
