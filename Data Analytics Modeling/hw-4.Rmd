@@ -1,0 +1,263 @@
+---
+title: "hw-4"
+output:
+  word_document: default
+  html_document: default
+---
+Question 9.1
+
+Using the same crime data set uscrime.txt as in Question 8.2, apply Principal Component Analysis and then create a regression model using the first few principal components.  Specify your new model in terms of the original variables (not the principal components), and compare its quality to that of your solution to Question 8.2.  You can use the R function prcomp for PCA. (Note that to first scale the data, you can include scale. = TRUE to scale as part of the PCA function. Don’t forget that, to make a prediction for the new city, you’ll need to unscale the coefficients (i.e., do the scaling calculation in reverse)!)
+
+```{r}
+# Prepare data
+my.data <- read.table("uscrime.txt", header = T)
+my.data <- data.frame(my.data)
+head(my.data)
+print(any(is.na(my.data))) # check missing data
+```
+
+```{r}
+# Principal Component Analysis
+set.seed(111)
+pca <- prcomp(my.data[,-16], center = T, scale. = T)
+summary(pca)
+pca$rotation
+pca$x
+biplot(pca, scale = 0)
+biplot(pca, choices = 3:4, scale = 0)
+# The relationship between PCs and the original variables is shown in the biplot
+VE <- pca$sdev^2
+PVE <- VE/sum(VE)
+round(PVE,2)
+# The first PC explains 40% of the variance in the data, the second PC explains 19% of the variance etc. And we could plot the PVE to decide PC number in the model
+
+plot(c(1:15),PVE, xlab = "PC number", ylab = "PVE", type = "b")
+# By the “elbow point”, we can use PC number = 5
+```
+
+```{r}
+# Build regression model using the first 5 principal components
+pca5 <- data.frame(cbind(pca$x[,1:5], my.data[,16]))
+head(pca5)
+pca.lm <- lm(pca5$V6~., pca5)
+summary(pca.lm)
+```
+
+```{r}
+# Calculation coefficients
+# Coefficients in PCA LM model
+intercept <- pca.lm$coefficients[1]
+bi <- pca.lm$coefficients[2:6]
+# Coefficients original
+ai <- pca$rotation[,1:5] %*% bi
+# Unscaled
+ai_unscaled <- ai/sapply(my.data[,1:15], sd)
+a0_unscaled <- intercept - sum(ai*sapply(my.data[,1:15], mean)/sapply(my.data[,1:15], sd))
+estimates <- as.matrix(my.data[,1:15]) %*% ai_unscaled + a0_unscaled
+SSE = sum((estimates - my.data[,16])^2)
+SSt = sum((my.data[,16] - mean(my.data[,16]))^2)
+R2 <- 1 - SSE/SSt
+R2
+```
+
+```{r}
+# Prediction of the test data
+test <- data.frame(M = 14.0,
+ So = 0,
+ Ed = 10.0,
+ Po1 = 12.0,
+ Po2 = 15.5,
+ LF = 0.640,
+ M.F = 94.0,
+ Pop = 150,
+ NW = 1.1,
+ U1 = 0.120,
+ U2 = 3.6,
+ Wealth = 3200,
+ Ineq = 20.1,
+ Prob = 0.04,
+ Time = 39.0)
+test
+
+pred1 <- predict(pca,test)
+pred1 <- data.frame(pred1)
+pred <- predict(pca.lm,pred1)
+pred
+
+# In my previous simple linear regression model(hw-3, Question 8.1), the prediction is 155.4349, the model's R2 is 0.80. 
+# In my current PCA combined linear regression model, the prediction is 1388.926 , the model's R2 is 0.65.
+# I think the current model is more accurate. In the previous model, many predictors are not actually relevant and the model is overfitting, although the R2 value is good. 
+```
+
+Question 10.1
+
+Using the same crime data set uscrime.txt as in Questions 8.2 and 9.1, find the best model you can using 
+(a) a regression tree model, and 
+(b) a random forest model.  
+In R, you can use the tree package or the rpart package, and the randomForest package.  For each model, describe one or two qualitative takeaways you get from analyzing the results (i.e., don’t just stop when you have a good model, but interpret it too).
+
+```{r}
+### Regression tree model
+my.data <- read.table("uscrime.txt", header = T)
+head(my.data)
+library(rpart)
+library(rpart.plot)
+set.seed(222)
+ml.tree <- rpart(my.data$Crime~., my.data, method = "anova",
+                 control = list(minsplit = 4, maxdepth = 8, cp = 0.01))
+ml.tree
+summary(ml.tree)
+rpart.plot::rpart.plot(ml.tree)
+plotcp(ml.tree)
+printcp(ml.tree)
+pred <- predict(ml.tree)
+pred
+SSE = sum((pred - my.data[,16])^2)
+SSt = sum((my.data[,16] - mean(my.data[,16]))^2)
+R2 <- 1-(SSE/SSt)
+R2
+```
+
+```{r}
+### Random forest model
+library(randomForest)
+set.seed(333)
+ml.forest <- randomForest(my.data$Crime~., my.data)
+ml.forest
+plot(ml.forest)
+ml.forest$mse
+which.min(ml.forest$mse)
+ml.forest$mtry
+ml.forest$importance
+```
+
+```{r}
+# Try mtry=1, 5, 10
+#mtry=1
+ml.forest1 <- randomForest(my.data$Crime~., my.data, mtry=1)
+ml.forest1
+plot(ml.forest1)
+pred <- predict(ml.forest1)
+pred
+SSE = sum((pred - my.data[,16])^2)
+SSt = sum((my.data[,16] - mean(my.data[,16]))^2)
+R2 <- 1-(SSE/SSt)
+R2
+#mtry=5
+ml.forest2 <- randomForest(my.data$Crime~., my.data, mtry=5)
+ml.forest2
+plot(ml.forest2)
+pred <- predict(ml.forest2)
+pred
+SSE = sum((pred - my.data[,16])^2)
+SSt = sum((my.data[,16] - mean(my.data[,16]))^2)
+R2 <- 1-(SSE/SSt)
+R2
+#mtry=10
+ml.forest3 <- randomForest(my.data$Crime~., my.data, mtry=10)
+ml.forest3
+plot(ml.forest3)
+pred <- predict(ml.forest3)
+pred
+SSE = sum((pred - my.data[,16])^2)
+SSt = sum((my.data[,16] - mean(my.data[,16]))^2)
+R2 <- 1-(SSE/SSt)
+R2
+# mtry=5 is the best, and the R2 is 0.4167902
+
+```
+
+Question 10.2
+
+Describe a situation or problem from your job, everyday life, current events, etc., for which a logistic regression model would be appropriate. List some (up to 5) predictors that you might use.
+
+```
+In our everyday life, when we apply for a creditcard, the decision from the bank is either Yes (approve your card) or No (deny your card). At this point, a logistic regression model would be appropriate. 
+5 predictors:   credit score,
+                number of creditcard already have, 
+                income,
+                single or married,
+                rent or own a house
+```
+
+
+Question 10.3
+
+1.	Using the GermanCredit data set germancredit.txt from http://archive.ics.uci.edu/ml/machine-learning-databases/statlog/german / (description at http://archive.ics.uci.edu/ml/datasets/Statlog+%28German+Credit+Data%29 ), use logistic regression to find a good predictive model for whether credit applicants are good credit risks or not.  Show your model (factors used and their coefficients), the software output, and the quality of fit.  You can use the glm function in R. To get a logistic regression (logit) model on data where the response is either zero or one, use family=binomial(link=”logit”) in your glm function call.
+
+```{r}
+# Prepare data
+my_data <- read.table("germancredit.txt", header = F)
+my_data <- data.frame(my_data)
+summary(my_data)
+
+# Splitting data into training, validation and test sets
+#This method is cited from open source https://stackoverflow.com/questions/36068963/r-how-to-split-a-data-frame-into-training-validation-and-test-sets 
+ratio <- c(train=0.7,test=0.3)
+split_ratio <- sample(cut(seq(nrow(my_data)), 
+                          nrow(my_data)*cumsum(c(0,ratio)),
+                          labels = names(ratio)
+))
+data_split <- split(my_data,split_ratio)
+train <- data_split$train
+test <- data_split$test
+head(train)
+head(test)
+```
+
+```{r}
+# Build logistic regression model
+set.seed(123)
+ml.log <- glm(as.factor(train$V21)~., family = binomial(link = "logit"), data = train)
+ml.log
+summary(ml.log)
+exp(coef(ml.log))
+confint(ml.log)
+# Calculate Pseudo R2
+library(pscl)
+# list(ml.log = pscl::pR2(ml.log)["McFadden"])
+pR2(ml.log)["McFadden"]
+```
+
+```{r}
+# Prediction
+pred <- predict(ml.log,newdata = test, type = "response")
+pred
+# Calculate ROC curve and AUC value
+library(ROCR)
+pred_roc <- prediction(pred, test$V21)
+roc <- performance(pred_roc, measure = "tpr", x.measure = "fpr")
+plot(roc)
+
+auc <- performance(pred_roc,measure = "auc")
+auc@y.values
+
+```
+
+2.	Because the model gives a result between 0 and 1, it requires setting a threshold probability to separate between “good” and “bad” answers.  In this data set, they estimate that incorrectly identifying a bad customer as good, is 5 times worse than incorrectly classifying a good customer as bad.  Determine a good threshold probability based on your model.
+
+```{r}
+# Try different thresholds
+# 0.5
+as.matrix(table(test$V21, pred>0.5))
+cost_0.5 <- 184*1 + 37*5
+cost_0.5
+
+# 0.1
+as.matrix(table(test$V21, pred>0.1))
+cost_0.1 <- 71*5 + 85*1
+cost_0.1
+
+# threshold should >0.5
+# try 0.9
+as.matrix(table(test$V21, pred>0.9))
+cost_0.9 <- 3*5 + 220*1
+cost_0.9
+# try 0.8
+as.matrix(table(test$V21, pred>0.8))
+cost_0.8 <- 5*5 + 215*1
+cost_0.8
+# So in this model, the threshold should set at 0.9
+```
+
+

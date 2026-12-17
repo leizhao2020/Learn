@@ -1,0 +1,145 @@
+---
+title: "WEEK 2 HOMEWORK"
+output:
+  word_document: default
+  html_document: default
+---
+Question 4.1 
+
+Describe a situation or problem from your job, everyday life, current events, etc., for which a clustering model would be appropriate. List some (up to 5) predictors that you might use.
+
+```
+I am a biomedical research, in my work gene transcription analysis is a good example of clustering model. RNA sequencing is a sequencing technique which uses next-generation sequencing (NGS) to reveal the presence and quantity of RNA in a biological sample at a given moment, analyzing the continuously changing cellular transcriptome. After gathering the gene expression data, Clustering is often one of the first steps in gene expression analysis. Gene clustering analysis is found useful for discovering groups of correlated genes potentially co-regulated or associated to the disease or conditions under investigation.
+Predictors: 
+-	Groups of genes related to different diseases
+-	Groups of genes related to species
+-	Groups of genes related to different biological functions
+-	Groups of genes related to gender
+-	Groups of genes related to age
+
+```
+
+
+
+
+Question 4.2 
+
+The iris data set iris.tit contains 150 data points, each with four predictor variables and one categorical response. The predictors are the width and length of the sepal and petal of flowers and the response is the type of flower. The data is available from the R library datasets and can be accessed with iris once the library is loaded. It is also available at the UCI Machine Learning Repository (https://archive.ics.uci.edu/ml/datasets/Iris ). The response values are only given to see how well a specific method performed and should not be used to build the model.
+
+Use the R function kmeans to cluster the points as well as possible. Report the best combination of predictors, your suggested value of k, and how well your best clustering predicts flower type.
+
+```{r}
+#Prepare data
+library(ggplot2)
+
+my_data <- read.table("iris.txt", header = T)
+print(any(is.na(my_data)))  #check missing data
+summary(my_data)
+head(my_data)
+```
+
+```{r}
+#Remove category column
+species <- my_data$Species
+num_data <- my_data[-5]
+head(num_data)
+#Scale the data will lower the accuracy
+# scaled_data <- scale(num_data)
+# head(scaled_data)
+```
+
+```{r}
+#Find the best K value, number of clusters
+distance <- c(1:20)
+for (k in 1:20) {
+  distance[k] <- kmeans(num_data, k)$tot.withinss
+  }
+
+print(distance)  
+plot(c(1:20), distance, 
+     xlab = "Number of clusters", 
+     ylab = "Total distance", 
+     type = "b")
+###The best number of clusters is K=3
+```
+
+```{r}
+#K=3, Kmeans model accuracy
+set.seed(3949)
+model_3 <- kmeans(num_data, 3)
+model_3
+table(species,model_3$cluster)
+
+###The accuracy is 0.8933, as 89.33%
+```
+
+```{r}
+#The best combination of predictors is Sepal.Length and Petal.Length
+num_data <- data.frame(num_data)
+ggplot(num_data, aes(Petal.Length, Petal.Width, 
+      color=model_3$cluster)) + geom_point()
+ggplot(num_data, aes(Petal.Length, Petal.Width, 
+      color=species)) + geom_point()
+
+ggplot(num_data, aes(Sepal.Length, Sepal.Width, 
+      color=model_3$cluster)) + geom_point()
+ggplot(num_data, aes(Sepal.Length, Sepal.Width, 
+      color=species)) + geom_point()
+
+ggplot(num_data, aes(Sepal.Length, Petal.Length, 
+      color=model_3$cluster)) + geom_point()
+ggplot(num_data, aes(Sepal.Length, Petal.Length, 
+      color=species)) + geom_point()
+
+ggplot(num_data, aes(Sepal.Width, Petal.Width, 
+      color=model_3$cluster)) + geom_point()
+ggplot(num_data, aes(Sepal.Width, Petal.Width, 
+      color=species)) + geom_point()
+
+ggplot(num_data, aes(Sepal.Width, Petal.Length, 
+      color=model_3$cluster)) + geom_point()
+ggplot(num_data, aes(Sepal.Width, Petal.Length, 
+      color=species)) + geom_point()
+
+```
+
+Question 5.1
+
+Using crime data from the file uscrime.txt (http://www.statsci.org/data/general/uscrime.txt, description at http://www.statsci.org/data/general/uscrime.html), test to see whether there are any outliers in the last column (number of crimes per 100,000 people).  Use the grubbs.test function in the outliers package in R.
+
+```{r}
+#Prepare data
+my_data <- read.table("uscrime.txt", header = T)
+head(my_data)
+summary(my_data)
+test_data <- my_data$Crime
+```
+
+```{r}
+boxplot(test_data)
+library(outliers)
+grubbs.test(test_data,type = 10)
+grubbs.test(test_data,type = 11)
+grubbs.test(test_data,type = 10, opposite = T)
+grubbs.test(test_data,type = 11, opposite = T)
+### All the p-value greater than 0.05, so there is zero outliers in the last column (number of crimes per 100,000 people).
+```
+
+Question 6.1
+Describe a situation or problem from your job, everyday life, current events, etc., for which a Change 
+Detection model would be appropriate. Applying the CUSUM technique, how would you choose the 
+critical value and the threshold?
+
+```
+In my work, to monitor the physical function of human cells, the concentration of calcium is recorded in real-time. The calcium time release curve can be recorded as concentration of Ca+ Vs. time/second. Given this situation, a Change Detection model would be appropriate. 
+CUSUM technique can be used to detect the changes. The critical value and threshold can be determined by: 1. calculated by CUSUM approach, based on the calcium time release curve; 2. use experimental approach, negative control (Ca+ level at cell resting state) and positive control (Ca+ level under drug stimulation).
+
+```
+
+Question 6.2
+
+1.	Using July through October daily-high-temperature data for Atlanta for 1996 through 2015, use a CUSUM approach to identify when unofficial summer ends (i.e., when the weather starts cooling off) each year.  You can get the data that you need from the file temps.txt or online, for example at http://www.iweathernet.com/atlanta-weather-records  or https://www.wunderground.com/history/airport/KFTY/2015/7/1/CustomHistory.html .  You can use R if you’d like, but it’s straightforward enough that an Excel spreadsheet can easily do the job too.
+2.	Use a CUSUM approach to make a judgment of whether Atlanta’s summer climate has gotten warmer in that time (and if so, when).
+
+
+
